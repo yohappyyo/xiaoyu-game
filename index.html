@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>霍小玉傳＋紫釵記 戀愛模擬器</title>
+    <link rel="stylesheet" href="style.css?v=1.2.1">
+</head>
+
+<body>
+    <main id="game-container">
+        <div id="background"></div>
+        <section id="title-screen">
+            <p class="title-kicker">古典文學互動改編作品</p>
+            <h1>霍小玉傳＋紫釵記</h1>
+            <div class="title-rule" aria-hidden="true"><span></span></div>
+            <p class="subtitle">戀愛模擬器</p><button id="start-button">開始遊戲</button>
+            <p class="title-footer">中文課期末專題作品</p>
+        </section>
+        <section id="story-screen" hidden>
+            <div class="chapter">霍小玉傳</div><button id="source-button" type="button">原著依據</button><img id="portrait"
+                alt="" hidden>
+            <div id="choices"></div>
+            <div id="dialogue-box" role="button" tabindex="0" aria-label="顯示完整文字或繼續劇情">
+                <div id="character-name"></div>
+                <div id="dialogue" aria-live="polite"></div><span id="next-button">▸</span>
+            </div>
+        </section>
+        <section id="ending-screen" hidden>
+            <h2 id="ending-title"></h2>
+            <p id="ending-text"></p><button id="credits-button">製作人員・感謝遊玩</button><button
+                id="restart-button">重新開始</button>
+        </section>
+        <section id="credits-screen" hidden>
+            <h2>製作人員</h2>
+            <p>王又禾　蕭云珍<br>楊喬安　吳珮岑<br>ChatGPT（又禾付了690元的GPT）</p>
+            <h3>劇本創作</h3>
+            <p>李益 — 吳珮岑<br>崔允明 — 楊喬安<br>黃衫客 — 蕭云珍<br>霍小玉 — 王又禾</p>
+            <h3>遊戲程式與介面</h3>
+            <p>王又禾 ＆ ChatGPT</p>
+            <h3>人物立繪</h3>
+            <p>王又禾</p>
+            <h2>感謝遊玩</h2>
+            <p>Thank you for playing.</p><button id="credits-restart">重新開始</button>
+            <button id="credits-back" type="button">返回結局</button>
+        </section>
+    </main>
+    <dialog id="source-modal" aria-labelledby="source-title">
+        <header>
+            <h2 id="source-title">原著依據</h2><button id="source-close" aria-label="關閉">×</button>
+        </header>
+        <div id="source-content"></div>
+        <footer><button id="source-return">返回劇情</button></footer>
+    </dialog>
+    <script src="story.js?v=2.1"></script>
+    <script src="game.js?v=2.1.1"></script>
+</body>
+
+</html>

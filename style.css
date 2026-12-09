@@ -1,0 +1,504 @@
+* {
+    box-sizing: border-box
+}
+
+[hidden] {
+    display: none !important
+}
+
+body {
+    margin: 0;
+    background: #201B26;
+    color: #EEE2CC;
+    font-family: "Microsoft JhengHei", serif;
+    min-height: 100vh;
+    display: grid;
+    place-items: center
+}
+
+#game-container {
+    width: min(1200px, 96vw);
+    aspect-ratio: 16/9;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid #B7A37F;
+    background: #39303E;
+    container-type: inline-size
+}
+
+#background {
+    position: absolute;
+    inset: 0;
+    background: center/cover no-repeat;
+    transition: opacity .25s
+}
+
+section {
+    position: absolute;
+    inset: 0
+}
+
+#title-screen,
+#ending-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: #201B2699;
+    padding: 5%
+}
+
+h1 {
+    font-size: 7cqw;
+    letter-spacing: 1.2cqw;
+    margin: 1%
+}
+
+button {
+    font: inherit;
+    color: #39303E;
+    background: #504052;
+    border: 1px solid #B7A37F;
+    padding: .65em 1.2em;
+    cursor: pointer
+}
+
+button:hover,
+button:focus-visible {
+    background: #B7A37F
+}
+
+.chapter {
+    position: absolute;
+    top: 4%;
+    left: 4%;
+    text-shadow: 0 1px 4px #000;
+    font-size: 2cqw
+}
+
+#portrait {
+    position: absolute;
+    left: 5%;
+    bottom: 0%;
+    width: 42%;
+    height: 92%;
+    object-fit: contain;
+    object-position: center bottom;
+    transform: scale(1.1);
+    transform-origin: center bottom;
+}
+
+#choices {
+    position: absolute;
+    right: 4.5%;
+    top: 19%;
+    width: 46%;
+    max-height: 49%;
+    overflow: auto;
+    display: grid;
+    gap: 6px;
+}
+
+#choices button {
+    min-height: 48px;
+    font-size: 20px;
+    padding: 12px;
+    text-align: center;
+}
+
+#dialogue-box {
+    position: absolute;
+    bottom: 5%;
+    left: 4%;
+    width: 92%;
+    height: 30%;
+    background: #201B26ed;
+    border: 1px solid #B7A37F;
+    outline: 1px solid #B7A37F77;
+    outline-offset: -6px;
+    padding: 3% 4%;
+    cursor: pointer
+}
+
+#character-name {
+    position: absolute;
+    top: 0;
+    transform: translateY(-65%);
+    left: 4%;
+    background: #504052;
+    color: #EEE2CC;
+    padding: .35em 1.3em;
+    font-size: clamp(12px, 2cqw, 25px)
+}
+
+#dialogue {
+    font-size: clamp(12px, 2cqw, 26px);
+    line-height: 1.6;
+    white-space: pre-wrap;
+    height: 100%;
+    overflow: auto
+}
+
+#next-button {
+    position: absolute;
+    right: 3%;
+    bottom: 6%;
+    color: #B7A37F
+}
+
+.fade {
+    animation: appear .3s ease-out
+}
+
+@keyframes appear {
+    from {
+        opacity: 0
+    }
+
+    to {
+        opacity: 1
+    }
+}
+
+@media(max-width:600px) and (orientation:portrait) {
+    #game-container {
+        aspect-ratio: 3/4
+    }
+
+    #portrait {
+        width: 65%;
+        height: 65%;
+        left: 0;
+        bottom: 25%
+    }
+
+    #choices {
+        width: 65%;
+        top: 8%;
+        right: 3%;
+        max-height: 53%
+    }
+
+    #dialogue-box {
+        height: 32%;
+        padding: 7% 5%
+    }
+
+    #dialogue {
+        font-size: 16px
+    }
+
+    .chapter {
+        font-size: 12px
+    }
+
+    h1 {
+        font-size: 11cqw
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .fade {
+        animation: none
+    }
+}
+
+#source-button {
+    position: absolute;
+    top: 3%;
+    right: 4%;
+    z-index: 3;
+    font-size: clamp(12px, 1.5cqw, 20px);
+    padding: .35em .8em
+}
+
+#source-modal {
+    color: #EEE2CC;
+    background: #201B26;
+    border: 1px solid #B7A37F;
+    width: min(680px, 92vw);
+    max-height: 85vh;
+    max-height: 85dvh;
+    padding: 0;
+    box-shadow: 0 12px 48px #0008
+}
+
+#source-modal[open] {
+    display: flex;
+    flex-direction: column
+}
+
+#source-modal::backdrop {
+    background: #201B26bb
+}
+
+#source-modal header,
+#source-modal footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    border-bottom: 1px solid #B7A37F77;
+    flex-shrink: 0
+}
+
+#source-modal footer {
+    justify-content: center;
+    border-bottom: 0;
+    border-top: 1px solid #B7A37F77
+}
+
+#source-title {
+    margin: 0;
+    font-size: 22px;
+    color: #504052
+}
+
+#source-close {
+    padding: .2em .65em;
+    font-size: 22px
+}
+
+#source-content {
+    overflow: auto;
+    min-height: 0;
+    padding: 0 20px 16px;
+    line-height: 1.8;
+    overscroll-behavior: contain
+}
+
+#source-content h3 {
+    color: #B7A37F;
+    font-size: 17px;
+    margin-bottom: 4px
+}
+
+#source-content p {
+    white-space: pre-wrap;
+    margin-top: 0
+}
+
+@media(max-width:600px) and (orientation:portrait) {
+    #choices {
+        top: 13%;
+        max-height: 47%
+    }
+
+    #source-button {
+        top: 2%
+    }
+}
+
+button {
+    color: #EEE2CC
+}
+
+button:hover,
+button:focus-visible {
+    color: #201B26
+}
+
+#source-title {
+    color: #EEE2CC
+}
+
+#title-screen {
+    background: linear-gradient(145deg, #39303E, #201B26)
+}
+
+#title-screen h1 {
+    font-size: 6cqw;
+    letter-spacing: .5cqw
+}
+
+.subtitle {
+    font-size: 3cqw;
+    letter-spacing: .8cqw;
+    color: #B7A37F
+}
+
+#credits-screen {
+    background: #201B26;
+    text-align: center;
+    overflow: auto;
+    padding: 2% 5%;
+    font-size: clamp(14px, 1.7cqw, 22px)
+}
+
+#credits-screen h2,
+#credits-screen h3 {
+    color: #B7A37F;
+    margin: .5em 0
+}
+
+#credits-screen p {
+    margin: .4em 0;
+    line-height: 1.5
+}
+
+#ending-screen {
+    gap: .6em
+}
+
+#ending-screen.has-cg {
+    background: linear-gradient(transparent 40%, #201B26dd);
+    justify-content: flex-end;
+    padding: 3%
+}
+
+#ending-screen.has-cg h2,
+#ending-screen.has-cg p {
+    margin: .15em
+}
+
+/* V1.1 visual presentation */
+#title-screen {
+    background: url('assets/backgrounds/title.svg') center/100% 100% no-repeat;
+    padding: 0;
+    justify-content: initial;
+    font-family: "Microsoft JhengHei", serif
+}
+
+#title-screen>* {
+    position: absolute;
+    margin: 0;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap
+}
+
+#title-screen .title-kicker {
+    top: 21%;
+    font-size: 1.6cqw;
+    letter-spacing: .6cqw;
+    color: #B7A37F
+}
+
+#title-screen h1 {
+    top: 38%;
+    font-size: 6cqw;
+    letter-spacing: .5cqw;
+    color: #EEE2CC
+}
+
+#title-screen .title-rule {
+    top: 45.3%;
+    width: 42.5%;
+    height: 1px;
+    background: #B7A37F;
+    display: grid;
+    place-items: center
+}
+
+.title-rule span {
+    width: 1cqw;
+    height: 1cqw;
+    background: #B7A37F;
+    transform: rotate(45deg);
+    outline: 5px solid #39303E
+}
+
+#title-screen .subtitle {
+    top: 53%;
+    font-size: 3cqw;
+    letter-spacing: 1cqw;
+    color: #EEE2CC
+}
+
+#start-button {
+    top: 70%;
+    width: 21.25%;
+    height: 9.55%;
+    padding: 0;
+    font-size: 2.25cqw;
+    letter-spacing: .5cqw
+}
+
+#title-screen .title-footer {
+    top: 90%;
+    font-size: 1.5cqw;
+    letter-spacing: .4cqw;
+    color: #B7A37F
+}
+
+#dialogue-box.xiaoyu-speaking {
+    background: #EEE2CC;
+    color: #201B26;
+    outline-color: #82717D
+}
+
+#dialogue-box.xiaoyu-speaking #character-name {
+    background: #82717D;
+    color: #FFFFFF
+}
+
+#dialogue-box.xiaoyu-speaking #next-button {
+    color: #504052
+}
+
+@media(max-width:600px) and (orientation:portrait) {
+    #title-screen h1 {
+        font-size: 7.5cqw
+    }
+
+    #title-screen .title-kicker,
+    #title-screen .title-footer {
+        font-size: 2.5cqw
+    }
+
+    #title-screen .subtitle {
+        font-size: 4.5cqw
+    }
+
+    #start-button {
+        width: 42%;
+        font-size: 4cqw
+    }
+}
+
+/* Center portraits during Cui and Huang endings. */
+#portrait.ending-center {
+    left: 29%;
+}
+@media(max-width:600px) and (orientation:portrait) {
+    #portrait.ending-center { left: 17.5%; }
+}
+
+/* V1.2: independent mobile layout; desktop rules remain untouched. */
+@media (max-width: 600px) and (orientation: portrait) {
+    body { min-height: 100dvh; }
+    #game-container { width: 96vw; height: max(500px, 94dvh); aspect-ratio: auto; }
+    #title-screen { background: linear-gradient(160deg,#504052,#201B26); background-image: url('assets/backgrounds/title_mobile.svg'); background-size: 100% 100%; }
+    #title-screen h1 { top: 37%; width: 88%; white-space: normal; font-size: clamp(26px,9cqw,48px); line-height: 1.45; }
+    #title-screen .title-kicker { top: 19%; font-size: 12px; }
+    #title-screen .title-rule { top: 51%; }
+    #title-screen .subtitle { top: 58%; font-size: 20px; }
+    #start-button { top: 73%; width: 56%; height: 48px; font-size: 18px; }
+    #title-screen .title-footer { font-size: 12px; }
+    .chapter { top: 3%; left: 4%; max-width: 65%; font-size: 14px; z-index: 2; }
+    #source-button { top: 2%; font-size: 12px; min-height: 36px; }
+    #portrait, #portrait.ending-center { left: -5%; width: 110%; height: 80%; bottom: 18%; transform: none; }
+    #story-screen:has(#choices button) #portrait { height: 80%; bottom: 18%; }
+    #choices { top: 42%; bottom: 27%; left: 4%; right: 4%; width: auto; max-height: none; gap: 5px; align-content: start; overscroll-behavior: contain; }
+    #choices button { font-size: 14px; line-height: 1.4; padding: 7px 9px; min-height: 44px; }
+    #dialogue-box { bottom: 2%; height: 22%; padding: 16px 14px 22px; }
+    #dialogue { font-size: 16px; line-height: 1.55; }
+    #character-name { font-size: 13px; }
+    #ending-screen { overflow: auto; font-size: 15px; }
+    #ending-screen.has-cg { background: linear-gradient(transparent 30%,#201B26 72%); padding: 5%; }
+    #game-container:has(#ending-screen.has-cg:not([hidden])) #background { background-size: contain; background-position: center 15%; background-color: #201B26; }
+    #credits-screen { padding: 5%; }
+    #source-modal { max-height: 90dvh; }
+}
+@media (orientation: landscape) and (max-height: 600px) and (pointer: coarse) {
+    body { min-height: 100dvh; }
+    #game-container { width: min(96vw, 168dvh); }
+    #choices { top: 13%; max-height: 49%; gap: 3px; }
+    #choices button { font-size: clamp(11px,2.1cqw,16px); min-height: 30px; padding: 4px 7px; line-height: 1.3; }
+    #dialogue-box { padding: 2% 4%; }
+    #dialogue { font-size: clamp(12px,2.4cqw,18px); }
+    #ending-screen { font-size: 12px; gap: 3px; overflow: auto; }
+    #ending-screen button { padding: 4px 10px; }
+    #ending-screen h2 { font-size: 18px; }
+}
