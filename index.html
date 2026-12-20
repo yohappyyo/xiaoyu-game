@@ -41,6 +41,7 @@
             <p>王又禾 ＆ ChatGPT</p>
             <h3>人物立繪</h3>
             <p>王又禾</p>
+            <h3>背景音樂</h3><p>ruha(Pastel Tone Music)</p><h3>操作音效</h3><p>効果音ラボ</p>
             <h2>感謝遊玩</h2>
             <p>Thank you for playing.</p><button id="credits-restart">重新開始</button>
             <button id="credits-back" type="button">返回結局</button>
@@ -55,6 +56,40 @@
     </dialog>
     <script src="story.js?v=2.1"></script>
     <script src="game.js?v=2.1.1"></script>
+
+<!-- 聲音設定按鈕 -->
+<button id="audio-button" aria-label="聲音設定" title="聲音設定">
+    ⚙
+</button>
+
+<!-- 聲音設定視窗 -->
+<dialog id="audio-modal">
+    <h2>聲音設定</h2>
+
+    <div class="audio-setting-row">
+        <label for="bgm-volume">背景音樂</label>
+        <span id="bgm-value">35%</span>
+    </div>
+
+    <input type="range" id="bgm-volume"
+           min="0" max="100" value="35">
+
+    <div class="audio-setting-row">
+        <label for="se-volume">操作音效</label>
+        <span id="se-value">60%</span>
+    </div>
+
+    <input type="range" id="se-volume"
+           min="0" max="100" value="60">
+
+    <label class="audio-mute-row">
+        <input type="checkbox" id="audio-mute">
+        靜音模式
+    </label>
+
+    <button id="audio-close">返回遊戲</button>
+</dialog>
+    <script src="audio.js"></script>
 </body>
 
 </html>

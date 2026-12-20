@@ -502,3 +502,115 @@ button:focus-visible {
     #ending-screen button { padding: 4px 10px; }
     #ending-screen h2 { font-size: 18px; }
 }
+
+/* ========================================
+   聲音設定按鈕
+   ======================================== */
+
+#audio-button {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    z-index: 100;
+    background: #504052;
+    color: #EEE2CC;
+    border: 1px solid #B7A37F;
+    border-radius: 5px;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+#audio-button:hover {
+    background: #82717D;
+}
+
+/* ========================================
+   聲音設定視窗
+   ======================================== */
+
+#audio-modal {
+    box-sizing: border-box;
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(340px, 88vw);
+    max-height: 85dvh;
+    overflow-y: auto;
+    padding: 25px;
+    background: #201B26;
+    color: #EEE2CC;
+    border: 1px solid #B7A37F;
+    border-radius: 8px;
+}
+
+#audio-modal::backdrop {
+    background: rgba(0, 0, 0, 0.65);
+}
+
+#audio-modal h2 {
+    margin: 0 0 24px;
+    text-align: center;
+    font-size: 22px;
+    font-weight: normal;
+    color: #EEE2CC;
+}
+
+.audio-setting-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 16px 0 8px;
+    font-size: 15px;
+}
+
+#audio-modal input[type="range"] {
+    width: 100%;
+    accent-color: #B7A37F;
+    cursor: pointer;
+}
+
+.audio-mute-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 22px 0;
+    font-size: 15px;
+}
+
+#audio-mute {
+    accent-color: #B7A37F;
+}
+
+#audio-close {
+    width: 100%;
+    padding: 10px;
+    background: #504052;
+    color: #EEE2CC;
+    border: 1px solid #B7A37F;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+#audio-close:hover {
+    background: #82717D;
+}
+
+/* 手機版 */
+
+@media (max-width: 600px) {
+    #audio-button {
+        top: auto;
+        bottom: 8px;
+        right: 8px;
+        width: 32px;
+        height: 32px;
+        font-size: 18px;
+    }
+
+    #audio-modal {
+        padding: 18px;
+    }
+}
